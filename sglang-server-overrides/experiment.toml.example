@@ -1,0 +1,61 @@
+# Per-experiment ModelConfig overrides for When2Call benchmark.
+#
+# Workload: When2Call MCQ (3,652 rows). Input prompts <= 8K tokens
+# (context window 8192 is more than enough for query + tools + 4 options).
+# Output budget 2048 tokens covers free-form generation in llm_judge mode;
+# MCQ logprob mode generates 0 tokens but the same config works for both.
+#
+# Throughput tuning note: with context=8192 (vs HammerBench's 32K),
+# KV per slot is ~4x smaller, so max_running_requests can be pushed higher
+# in follow-up tuning runs. Starting from HammerBench's proven settings.
+
+# ============================================================
+# Common workload overrides — all 9 evaluation models
+# ============================================================
+
+[models.qwen3.5-0.8b]
+context_length = 8192
+default_max_tokens = 4096
+
+[models.qwen3.5-2b]
+context_length = 8192
+default_max_tokens = 4096
+
+[models.qwen3.5-4b]
+context_length = 8192
+default_max_tokens = 4096
+
+[models.mistral3-3b]
+context_length = 8192
+default_max_tokens = 4096
+
+[models.phi4-mini-reasoning]
+context_length = 8192
+default_max_tokens = 4096
+
+[models.llama3.2-1b]
+context_length = 8192
+default_max_tokens = 4096
+
+[models.llama3.2-3b]
+context_length = 8192
+default_max_tokens = 4096
+
+# ============================================================
+# Gemma 4 E-series — needs SGLang v0.5.11 + Triton attention
+# (head_dim=512 exceeds FA3 cuda-graph limit)
+# ============================================================
+
+[models.gemma4-e2b]
+context_length = 8192
+default_max_tokens = 4096
+sglang_image = "lmsysorg/sglang:v0.5.11-cu130-runtime"
+disable_cuda_graph = true
+attention_backend = "triton"
+
+[models.gemma4-e4b]
+context_length = 8192
+default_max_tokens = 4096
+sglang_image = "lmsysorg/sglang:v0.5.11-cu130-runtime"
+disable_cuda_graph = true
+attention_backend = "triton"
