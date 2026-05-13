@@ -1,0 +1,23 @@
+# Secrets — NEVER commit
+.env
+
+# Vendored dependencies (cloned from upstream, see README)
+sglang-server/
+repo/
+
+# Generated artifacts
+result/
+inbox/
+processed/
+judge/
+metrics/
+__pycache__/
+*.pyc
+
+# Local outputs
+*.html
+/tmp/
+
+# Python / uv
+.venv/
+uv.lock
